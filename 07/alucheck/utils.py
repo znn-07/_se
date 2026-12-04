@@ -101,7 +101,9 @@ ASYM_TOL_SPACE_RE = re.compile(
     re.IGNORECASE,
 )
 UNIT_RE = re.compile(
-    r"(?P<unit>mm|cm|m|in|inch|inches|um|µm|mil|°|deg(?:ree)?s?|毫米|公分|公尺|英寸|微米)",
+    r"(?<![A-Za-z])"
+    r"(?P<unit>inches|inch|mm|cm|mil|µm|um|m|in|°|deg(?:ree)?s?|毫米|公分|公尺|英寸|微米)"
+    r"(?![A-Za-z])",
     re.IGNORECASE,
 )
 

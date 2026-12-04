@@ -77,6 +77,39 @@ def test_specs_text_parsing() -> None:
     assert thickness.effective_minus == pytest.approx(0.05)
 
 
+def test_specs_csv_delimiters_and_headerless() -> None:
+    semicolon = load_specs_from_bytes(
+        "name;target;tolerance\n寬度;150.5;0.05\n".encode("utf-8"), "semi.csv"
+    )
+    assert len(semicolon.specs) == 1
+    assert semicolon.specs[0].target == pytest.approx(150.5)
+    assert semicolon.specs[0].tolerance == pytest.approx(0.05)
+
+    tabbed = load_specs_from_bytes(
+        "name\ttarget\ttolerance\n寬度\t150.5\t0.05\n".encode("utf-8"), "tab.csv"
+    )
+    assert len(tabbed.specs) == 1
+    assert tabbed.specs[0].target == pytest.approx(150.5)
+
+    headerless = load_specs_from_bytes(
+        "寬度,150.5\n高度,90.0\n".encode("utf-8"), "headerless.csv"
+    )
+    assert [(spec.name, spec.target) for spec in headerless.specs] == [
+        ("寬度", 150.5),
+        ("高度", 90.0),
+    ]
+
+
+def test_specs_text_label_and_unit_detection() -> None:
+    custom = parse_spec_text("CUSTOM_FEATURE 12.5 ±0.05 mm")
+    assert custom.specs[0].name == "CUSTOM_FEATURE"
+    assert custom.specs[0].unit == "mm"
+
+    depth = parse_spec_text("Depth 10.0 mm ±0.2")
+    assert depth.specs[0].name == "深度"
+    assert depth.specs[0].target == pytest.approx(10.0)
+
+
 def test_dxf_parsing_extracts_dimensions_and_tamper(parsed) -> None:
     assert parsed.title == "AL-992 HEAT SINK PROFILE"
     assert parsed.unit == "mm"
