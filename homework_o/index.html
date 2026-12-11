@@ -31,6 +31,9 @@
     <a href="#week-07">07</a>
     <a href="#week-09">09</a>
     <a href="#week-10">10</a>
+    <a href="#week-11">11</a>
+    <a href="#week-12">12</a>
+    <a href="#week-13">13</a>
     <a href="#midterm">期中</a>
   </nav>
 </header>
@@ -54,11 +57,11 @@
       </div>
     </div>
     <div class="hero-seal" aria-hidden="true">
-      <div class="seal-ring"><span>11</span></div>
+      <div class="seal-ring"><span>13</span></div>
       <p>COMPILED ARCHIVE</p>
-      <p class="seal-sub">10 ENTRIES · 8 LOCAL PROJECTS</p>
+      <p class="seal-sub"> 13 ENTRIES &middot; 11 LOCAL PROJECTS</p>
     </div>
-    <div class="hero-index" aria-hidden="true">/11</div>
+    <div class="hero-index" aria-hidden="true">/13</div>
   </section>
 
   <section class="section" id="overview">
@@ -71,8 +74,8 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><strong>08</strong><span>本機專案資料夾</span></div>
-      <div class="stat"><strong>10</strong><span>操作流程截圖</span></div>
+      <div class="stat"><strong>11</strong><span>本機專案資料夾</span></div>
+      <div class="stat"><strong>13</strong><span>操作流程截圖</span></div>
       <div class="stat"><strong>26</strong><span>校務系統 API 端點</span></div>
       <div class="stat"><strong>32</strong><span>FOLD 測試案例</span></div>
     </div>
@@ -149,6 +152,28 @@
         <div class="card-tags"><span>npm 公開套件</span><span>CommonJS</span><span>ESM</span></div>
         <span class="card-go">查看檔案 ↗</span>
       </a>
+
+      <a class="card" href="#week-11" data-cat="api">
+        <div class="card-top"><span class="card-no">11</span><span class="card-type">後端與 API</span></div>
+        <h3>金門潮汐決策儀表板</h3>
+        <p>串接 CWA 開放資料，整合潮汐預報、即時觀測與作業決策建議，部署於 Cloudflare Workers。</p>
+        <div class="card-tags"><span>Workers</span><span>D1</span><span>Chart.js</span></div>
+        <span class="card-go">查看檔案 →</span>
+      </a>
+      <a class="card" href="#week-12" data-cat="tool">
+        <div class="card-top"><span class="card-no">12</span><span class="card-type">工具與套件</span></div>
+        <h3>從 LLM API 到自主代理人</h3>
+        <p>以 ReAct 架構拆解 Agent 的推理、工具、記憶與規劃，附最小可執行 Python 範例。</p>
+        <div class="card-tags"><span>ReAct</span><span>Agent</span><span>Python</span></div>
+        <span class="card-go">查看檔案 →</span>
+      </a>
+      <a class="card" href="#week-13" data-cat="quality">
+        <div class="card-top"><span class="card-no">13</span><span class="card-type">測試與品質</span></div>
+        <h3>用 AI 與 minilib 學 Lean 4</h3>
+        <p>以 Lean 4 與 minilib 練習形式化證明，在 VS Code InfoView 中即時驗證推理。</p>
+        <div class="card-tags"><span>Lean 4</span><span>Formal Proof</span><span>AI 輔助</span></div>
+        <span class="card-go">查看檔案 →</span>
+      </a>
       <a class="card card-midterm" href="#midterm" data-cat="tool">
         <div class="card-top"><span class="card-no">09+</span><span class="card-type">工具與套件</span></div>
         <h3>每週檢驗表</h3>
@@ -180,6 +205,9 @@
           <tr><td>8</td><td>有價值專案</td><td><span class="yes">是</span></td><td>—</td><td><a href="#week-07">07 · ALU-CHECK</a></td></tr>
           <tr><td>9</td><td>cloudflare 網站專案</td><td><span class="yes">是</span></td><td>—</td><td><a href="#week-09">09 · Field Notes</a></td></tr>
           <tr class="table-extra"><td>10</td><td>digital-conversion</td><td><span class="tag-inline">npm 公開</span></td><td>—</td><td><a href="#week-10">10 · 公開套件</a></td></tr>
+          <tr><td>11</td><td>金門潮汐決策儀表板</td><td><span class="yes">是</span></td><td>—</td><td><a href="#week-11">11 · 潮汐儀表板</a></td></tr>
+          <tr class="table-extra"><td>12</td><td>從 LLM API 到自主代理人</td><td><span class="tag-inline">技術報告</span></td><td>—</td><td><a href="#week-12">12 · Agent 指南</a></td></tr>
+          <tr class="table-extra"><td>13</td><td>用 AI 與 minilib 學 Lean 4</td><td><span class="tag-inline">學習報告</span></td><td>—</td><td><a href="#week-13">13 · Lean 4</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -664,6 +692,150 @@ npm test</pre>
       </div>
     </article>
 
+    <article class="entry reveal" id="week-11" data-cat="api">
+      <header class="entry-head">
+        <div class="week-mark"><span>11</span><small>WEEK</small></div>
+        <div class="entry-title"><p class="eyebrow">Cloud data app · Kinmen Tide Dashboard</p><h3>金門潮汐決策儀表板與專業決策支援系統</h3>
+          <div class="chips"><span>Cloudflare Workers</span><span>D1</span><span>CWA Open Data</span><span>Chart.js</span></div>
+        </div>
+        <a class="entry-link" href="../11/" target="_blank" rel="noopener">打開資料夾 →</a>
+      </header>
+      <div class="entry-body">
+        <p class="lede">以 Cloudflare Workers + D1 + 中央氣象署開放資料打造金門海域即時潮汐資訊平台。系統定期同步 CWA 預報與觀測資料，計算潮汐偏差、潮高趨勢與作業建議，並以互動式儀表板呈現圖表、地圖與站點狀態。</p>
+        <div class="split">
+          <section class="panel"><h4>功能與資料流</h4>
+            <ul class="detail-list">
+              <li>每小時 Cron 自動同步 CWA 潮汐資料，也提供手動「立即同步最新資料」按鈕。</li>
+              <li>整合 <code>F-A0021-001</code>（潮汐預報）、<code>O-B0075-001</code>（即時觀測）、<code>O-B0076-001</code>（站點基本資料）。</li>
+              <li>以餘弦插值推估觀測時刻預報潮高，計算 <code>residual_cm = observed_cm - forecast_cm</code>。</li>
+              <li>產出漲退潮趨勢、作業可行性、下一個滿潮/乾潮時機與異常偏差警示。</li>
+              <li>前端提供 Chart.js 潮位圖、Leaflet 地圖、CSV 匯出與淺色/深色主題切換。</li>
+            </ul>
+          </section>
+          <section class="panel"><h4>API 與架構</h4>
+<pre class="cmd">GET  /api/tide/summary
+GET  /api/tide/stations
+GET  /api/tide/history?limit=72
+POST /api/tide/sync
+
+Cloudflare Workers  ->  CWA Open Data
+        |                  (F-A0021 / O-B0075 / O-B0076)
+        +-> D1: tide_forecast / tide_observation
+        +-> Assets: public/index.html</pre>
+            <p class="panel-note">正式環境：<a href="https://kinmen-tide-decision-system.fieldnotebook.workers.dev" target="_blank" rel="noopener">kinmen-tide-decision-system.fieldnotebook.workers.dev ↗</a></p>
+          </section>
+        </div>
+        <div class="split">
+          <section class="panel"><h4>本機執行</h4>
+<pre class="cmd">cd 11
+npm install
+# .dev.vars: CWA_API_KEY=...
+npx wrangler d1 execute kinmen-tide-db --local --file=./schema.sql
+npm run dev
+# http://127.0.0.1:8787</pre>
+          </section>
+          <section class="panel"><h4>部署重點</h4>
+            <ul class="detail-list">
+              <li>D1 資料庫：<code>kinmen-tide-db</code>，schema 定義於 <code>schema.sql</code>。</li>
+              <li>敏感資訊 <code>CWA_API_KEY</code> 以 Wrangler Secret 管理，不寫入 <code>wrangler.jsonc</code>。</li>
+              <li>Workers Cron：<code>0 * * * *</code>（每小時整點）。</li>
+              <li>前端靜態資源由 Workers Assets 提供，單一網域同時服務 UI 與 API。</li>
+            </ul>
+          </section>
+        </div>
+        <footer class="entry-foot"><a href="../11/README.md" target="_blank" rel="noopener">README.md ↗</a><a href="https://kinmen-tide-decision-system.fieldnotebook.workers.dev" target="_blank" rel="noopener">線上站台 ↗</a><span>src/index.ts · public/index.html · schema.sql</span></footer>
+      </div>
+    </article>
+
+    <article class="entry reveal" id="week-12" data-cat="tool">
+      <header class="entry-head">
+        <div class="week-mark"><span>12</span><small>WEEK</small></div>
+        <div class="entry-title"><p class="eyebrow">Technical report · Agent architecture</p><h3>實作型 AI Agent：從 LLM API 到自主代理人架構</h3>
+          <div class="chips"><span>ReAct</span><span>Tool Use</span><span>Python</span><span>Multi-Agent</span></div>
+        </div>
+        <a class="entry-link" href="../12/" target="_blank" rel="noopener">打開資料夾 →</a>
+      </header>
+      <div class="entry-body">
+        <p class="lede">一份以架構與實作為導向的技術報告，說明如何把「只會回文字的 LLM API」組裝成能規劃、呼叫工具、觀察結果並持續修正的 Agent。內容從 stateless API 出發，逐步拆解 ReAct、Function Calling、Memory、Planning 與多代理人協作。</p>
+        <div class="split">
+          <section class="panel"><h4>報告主軸</h4>
+            <ul class="detail-list">
+              <li>解釋 LLM API 的無狀態限制：模型不會自己執行動作，也不會記得上一輪上下文。</li>
+              <li>以 ReAct（Reasoning + Acting）建立 Thought → Action → Observation 的閉環。</li>
+              <li>說明 Tool / Function Calling 的 JSON Schema 描述、參數解析與錯誤回傳。</li>
+              <li>整理 Agent 四大支柱：LLM Core、Planning、Memory（含 RAG）、Tools。</li>
+              <li>延伸到 LangGraph / CrewAI / AutoGen 等框架與多 Agent 分工模式。</li>
+            </ul>
+          </section>
+          <section class="panel"><h4>最小可行 Agent</h4>
+<pre class="cmd">cd 12
+python demo_agent.py --mock      # 不需 API Key
+
+# 觀察 ReAct 迴圈：
+# Question -> Thought -> Action -> Observation -> Final
+
+# 真實 API（需自行提供 key/base_url/model）
+python demo_agent.py --base-url ... --api-key ... --model ...</pre>
+            <p class="panel-note"><code>demo_agent.py</code> 用最小 Python 範例展示工具註冊、Prompt 約束、Action 解析與 closed-loop 執行。</p>
+          </section>
+        </div>
+        <section class="panel wide"><h4>章節地圖</h4>
+          <div class="table-wrap inner"><table class="mini-table"><thead><tr><th>章節</th><th>重點</th></tr></thead><tbody>
+            <tr><td>01</td><td>Stateless LLM API：Request / Response、Token、限制</td></tr>
+            <tr><td>02</td><td>ReAct 架構：Thought / Action / Observation</td></tr>
+            <tr><td>03</td><td>Function Calling：工具描述、JSON Schema、執行邊界</td></tr>
+            <tr><td>04</td><td>Agent 四大支柱：Core / Planning / Memory / Tools</td></tr>
+            <tr><td>05</td><td>Minimal ReAct Agent：可執行 Python 範例</td></tr>
+            <tr><td>06-07</td><td>框架、多 Agent、Guardrails 與未來展望</td></tr>
+          </tbody></table></div>
+        </section>
+        <footer class="entry-foot"><a href="../12/README.md" target="_blank" rel="noopener">README.md ↗</a><a href="../12/demo_agent.py" target="_blank" rel="noopener">demo_agent.py ↗</a><a href="../12/conversation_log.md" target="_blank" rel="noopener">對話紀錄 ↗</a></footer>
+      </div>
+    </article>
+
+    <article class="entry reveal" id="week-13" data-cat="quality">
+      <header class="entry-head">
+        <div class="week-mark"><span>13</span><small>WEEK</small></div>
+        <div class="entry-title"><p class="eyebrow">Learning report · Lean 4 formal proof</p><h3>用 AI 與 minilib 學習 Lean 4 數學證明</h3>
+          <div class="chips"><span>Lean 4</span><span>Lake</span><span>minilib</span><span>VS Code InfoView</span></div>
+        </div>
+        <a class="entry-link" href="../13/" target="_blank" rel="noopener">打開資料夾 →</a>
+      </header>
+      <div class="entry-body">
+        <p class="lede">一份以「做中學」為核心的 Lean 4 自學簡報：用 ccc-lean/minilib 當教材，在 VS Code + InfoView 中即時觀察 proof state，並讓 OpenCode / LLM 協助拆解目標、建議 tactic、解釋錯誤訊息；最終仍由 Lean kernel 驗證證明是否成立。</p>
+        <div class="split">
+          <section class="panel"><h4>學習方法</h4>
+            <ul class="detail-list">
+              <li>先讀 Examples，再回頭讀 Minilib 原始碼，從可執行範例進入定理本體。</li>
+              <li>把每個證明當成互動過程：看 goal、選 tactic、觀察 context 變化、再重構證明。</li>
+              <li>AI 負責提示與解釋，人負責理解與取捨；錯誤證明不會通過 Lean kernel。</li>
+              <li>使用 minilib 的小而完整數學庫練習邏輯、集合、代數、分析、拓撲、機率等主題。</li>
+              <li>以 <code>#print axioms</code>、<code>lake build</code>、範例檔案確認證明可被機器檢查。</li>
+            </ul>
+          </section>
+          <section class="panel"><h4>環境與指令</h4>
+<pre class="cmd">git clone https://github.com/ccc-lean/lean-minilib.git
+cd lean-minilib
+lake build
+lake exe minilib
+
+# VS Code：安裝 Lean 4 擴充套件
+# 開啟 .lean 檔後用 InfoView 觀察 goal / context</pre>
+            <p class="panel-note">minilib 不依賴 Mathlib；Mathlib 教學常見的 <code>ring</code>、<code>linarith</code>、<code>by_contra</code> tactic 等在此不一定可用。</p>
+          </section>
+        </div>
+        <section class="panel wide"><h4>重點收穫</h4>
+          <ul class="detail-list">
+            <li><strong>形式化證明</strong>：把自然語言推理拆成型別、命題與可驗證步驟。</li>
+            <li><strong>tactic 實作感</strong>：<code>intro</code>、<code>exact</code>、<code>cases</code>、<code>refine</code>、<code>simp</code> 等都能在 InfoView 立即看到效果。</li>
+            <li><strong>AI 使用邊界</strong>：AI 可加速探索，但「證明是否正確」必須由 Lean kernel 決定。</li>
+            <li><strong>可延伸方向</strong>：從 minilib 的邏輯與代數出發，逐步走向分析、拓撲、測度與複變等模組。</li>
+          </ul>
+        </section>
+        <footer class="entry-foot"><a href="../13/README.md" target="_blank" rel="noopener">README.md ↗</a><a href="https://github.com/ccc-lean/lean-minilib" target="_blank" rel="noopener">minilib 專案 ↗</a><span>Lean 4.36.0 · Lake · VS Code InfoView</span></footer>
+      </div>
+    </article>
+
     <article class="entry reveal entry-last" id="midterm" data-cat="tool">
       <header class="entry-head">
         <div class="week-mark"><span>表</span><small>INDEX</small></div>
@@ -697,7 +869,7 @@ npm test</pre>
 </main>
 
 <footer class="site-footer">
-  <div><span class="footer-mark">11</span><p>現代軟體工程 · 作業檔案<br><small>整理自 _se 資料夾的原始 README 與文件</small></p></div>
+  <div><span class="footer-mark">13</span><p>現代軟體工程 · 作業檔案<br><small>整理自 _se 資料夾的原始 README 與文件</small></p></div>
   <div class="footer-links"><a href="README.md" target="_blank" rel="noopener">使用說明 ↗</a><a href="../README.md" target="_blank" rel="noopener">課程 README ↗</a><a href="../midterm/README.md" target="_blank" rel="noopener">每週檢驗表 ↗</a><a href="#top">回到頂部 ↑</a></div>
   <p class="footer-id">劉甄娜 · 111410510 · 115 學年上學期</p>
 </footer>
