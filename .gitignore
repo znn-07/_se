@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js / Cloudflare Workers
+node_modules/
+dist/
+build/
+.wrangler/
+.dev.vars

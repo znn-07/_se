@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kinmen-tide-decision-system",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-10",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kinmen-tide-db",
+      "database_id": "63e10ccb-f24d-4eb9-afc8-914cfbdf5baf"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
