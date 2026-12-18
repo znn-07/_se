@@ -7,5 +7,6 @@
 12         | 透過 AI 教會自己從 LLM API 到 Agent 是怎麼建構出來的 | 是 | |  |  [12](https://github.com/znn-07/_se/tree/main/12) | 
 13         |  請用 AI 和 minilib ，學習 lean 數學證明 | 是 | |  | [13](https://github.com/znn-07/_se/tree/main/13)
 14         | 展示你的作品，報告 | 是 | |  |  [作品集](https://znn-07.github.io/_se/homework_o/),[期末專案](https://kinmen-tide-decision-system.fieldnotebook.workers.dev/)
+15         |  展示你的作品，報告 | 是 | |  | 
 
 
